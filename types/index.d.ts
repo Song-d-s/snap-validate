@@ -77,8 +77,13 @@ declare module 'snap-validate' {
    * Card expiry validation options
    */
   export interface CardExpiryOptions {
-    /** Date to compare with. Defaults to the device's current local time. */
-    now?: Date;
+    /**
+     * Date to compare with. Defaults to the device's current local time.
+     * A string (such as `'2026-12-10'`) or a timestamp is read with
+     * `new Date()`, and a value that can't be read is refused as an
+     * invalid expiry date.
+     */
+    now?: Date | string | number;
   }
 
   /**

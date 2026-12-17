@@ -28,7 +28,9 @@ const cardExpiry = (value, { now } = {}) => {
       // A card works until the end of its expiry month, so compare whole months
       const yearText = text.slice(2).replace('/', '');
       const year = Number(yearText.length === 2 ? `20${yearText}` : yearText);
-      const today = now === undefined ? new Date() : now;
+      // `now` may be a Date, a string or a timestamp; an unreadable value
+      // becomes an Invalid Date, which the range check below refuses
+      const today = now === undefined ? new Date() : new Date(now);
       const monthsLeft =
         (year - today.getFullYear()) * 12 + month - 1 - today.getMonth();
 

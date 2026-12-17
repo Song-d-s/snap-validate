@@ -911,12 +911,42 @@ describe('Snap Validate Tests', () => {
       );
     });
 
-    test.each([new Date('nonsense'), null, '2026-12-10'])(
-      'should not pass when now is %p',
-      (badNow) => {
-        expect(check('12/28', { now: badNow }).isValid).toBe(false);
+    test.each(['2026-12-10', '2026-12-10T00:00:00.000Z', 1796860800000])(
+      'should accept now as %p',
+      (stringOrTimestamp) => {
+        expect(check('12/28', { now: stringOrTimestamp }).errors).toEqual([]);
       }
     );
+
+    test('should read a string or a timestamp as the same instant as a Date', () => {
+      const lastMoment = new Date(2028, 1, 29, 23, 59, 59, 999);
+      const nextMonth = new Date(2028, 2, 1);
+
+      expect(check('02/28', { now: lastMoment.toISOString() }).isValid).toBe(
+        true
+      );
+      expect(check('02/28', { now: lastMoment.getTime() }).isValid).toBe(true);
+      expect(check('02/28', { now: nextMonth.toISOString() }).errors).toEqual([
+        'Card has expired'
+      ]);
+      expect(check('02/28', { now: nextMonth.getTime() }).errors).toEqual([
+        'Card has expired'
+      ]);
+    });
+
+    test.each([
+      'invalid',
+      '2026-13-45',
+      NaN,
+      Infinity,
+      new Date('nonsense'),
+      null,
+      {}
+    ])('should report an invalid expiry date when now is %p', (badNow) => {
+      expect(check('12/28', { now: badNow }).errors).toEqual([
+        'Invalid expiry date'
+      ]);
+    });
 
     test('should use the current date, read on each validate()', () => {
       jest.useFakeTimers({ now: new Date(2028, 11, 31) });

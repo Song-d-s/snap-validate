@@ -56,15 +56,21 @@ validators.phone('020 7946 0958', 'UK');
 validators.phone('0151 23456789', 'de');
 validators.phone('(+44) 20 7946 0958', 'uk');
 const expiryOptions: CardExpiryOptions = { now: new Date() };
+const expiryStringOptions: CardExpiryOptions = { now: '2026-12-10' };
+const expiryTimestampOptions: CardExpiryOptions = { now: Date.now() };
 validators.cardExpiry('12/28');
 validators.cardExpiry('12/28', expiryOptions);
+validators.cardExpiry('12/28', expiryStringOptions);
+validators.cardExpiry('12/28', expiryTimestampOptions);
+validators.cardExpiry('12/28', { now: '2026-12-10' });
+validators.cardExpiry('12/28', { now: 1796860800000 });
 const cvvOptions: CvvOptions = { brand: 'amex' };
 validators.cvv('123');
 validators.cvv('1234', cvvOptions);
 validators.cvv('1234', { brand: 'AMEX' });
 validators.cvv('123', { brand: detectCardBrand('4111 1111 1111 1111') });
-// @ts-expect-error - now must be a Date
-validators.cardExpiry('12/28', { now: '2026-12-10' });
+// @ts-expect-error - now must be a Date, a string or a timestamp
+validators.cardExpiry('12/28', { now: true });
 // @ts-expect-error - unsupported card brand
 validators.cvv('123', { brand: 'maestro' });
 // @ts-expect-error - unsupported phone format

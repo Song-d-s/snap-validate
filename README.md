@@ -313,9 +313,12 @@ validators.cardExpiry('12/28').validate();
 
 // Compare with a date of your choice instead of today
 validators.cardExpiry('12/28', { now: new Date(2028, 11, 31) }).validate();
+
+// A date string or a timestamp works too, e.g. a value read from JSON
+validators.cardExpiry('12/28', { now: '2028-12-31' }).validate();
 ```
 
-A card is valid until the end of its expiry month. This uses the device's local time, which on a server is the server's time zone; pass `now` to control it. A two-digit year means `20YY`, and a date more than 20 years ahead is refused as a likely typo.
+A card is valid until the end of its expiry month. This uses the device's local time, which on a server is the server's time zone; pass `now` to control it, as a `Date`, a date string or a timestamp (a value that can't be read is refused as an invalid expiry date). A two-digit year means `20YY`, and a date more than 20 years ahead is refused as a likely typo.
 
 ### CVV Validation
 
